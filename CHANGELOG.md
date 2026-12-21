@@ -5,6 +5,10 @@ and the versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.9.1-homelab.15] — 2026-12-21
+
+- Show the controller’s electricity tariff label and hide market inputs for a fixed contract.
+
 ## [1.9.1-homelab.14] — 2026-11-23
 
 - Add native multi-room (`room`, `sensor_label`, `climate_label`) and living heat-source (`heat_source_entity`, `regulator_entity`) routing to `fluvy-preheat-card`.

@@ -869,8 +869,8 @@ export class FluvyPreheatCard extends Card<PreheatConfig> {
             ${num(d.target)} °C · Correctie ${num(d.correction)} °C<br />${d.external_status ?? ''}${d.unit_status ? html`<br />${d.unit_status}` : ''}
           </div>
           <div class="row">
-            <span>Budget stroomprijs</span
-            ><strong>€ ${finite(d.price) ? d.price.toFixed(4) : '—'}/kWh</strong>
+            <span>${d.tariff_label ?? 'Stroomprijs'}</span
+            ><strong>€ ${finite(d.price) ? d.price.toFixed(5).replace('.', ',') : '—'}/kWh</strong>
           </div>
           <div class="row">
             <span>${deferred ? 'Terug naar comfort' : 'Volgende voorverwarming'}</span
@@ -897,7 +897,17 @@ export class FluvyPreheatCard extends Card<PreheatConfig> {
             void this.save(this.draft);
           }}
         >
-          <div class="fields">${Object.keys(labels).map((key) => this.field(key))}</div>
+          <div class="fields">
+            ${Object.keys(labels)
+              .filter(
+                (key) =>
+                  !d.fixed_tariff ||
+                  !['purchase_fee', 'energy_tax', 'price_entity', 'tariff_valid_until'].includes(
+                    key,
+                  ),
+              )
+              .map((key) => this.field(key))}
+          </div>
           ${this.error ? html`<p class="error" role="alert">${this.error}</p>` : ''}
           <div class="footer">
             <button type="button" ?disabled=${this.busy} @click=${() => this.save({}, true)}>
